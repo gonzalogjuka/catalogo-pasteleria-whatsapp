@@ -135,7 +135,7 @@ while(products.length<MAX){products.push(['',0]);qty.push(0)}
 if(MAX>3)by('hint').textContent='Cargá hasta '+MAX+' productos. Usá pesos enteros. Para no usar uno, borrá su nombre.'
 products.forEach(([name,price],i)=>{
 const field=document.createElement('div')
-field.innerHTML='<label>Producto '+(i+1)+'<input maxlength="40" name="p'+i+'"></label><label>Precio en pesos<input name="v'+i+'" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="22.000"></label>'
+field.innerHTML='<label>Producto '+(i+1)+'<input maxlength="40" name="p'+i+'"></label><label>Precio en pesos<input name="v'+i+'" inputmode="numeric" autocomplete="off" placeholder="22.000"></label>'
 field.querySelector('input').value=name
 if(price)field.querySelectorAll('input')[1].value=price.toLocaleString('es-AR')
 by('fields').append(field)})
@@ -186,7 +186,8 @@ products.forEach((p,i)=>{
 const v=form.elements['v'+i],n=parsePrice(v.value)
 p[0]=form.elements['p'+i].value.trim();p[1]=n||0
 v.required=!!p[0]   // el precio solo es obligatorio si el producto tiene nombre
-v.setCustomValidity(Number.isNaN(n)?'Escribí el precio en pesos enteros, sin centavos. Por ejemplo: 22000 o 22.000.':'')
+// Fila sin nombre: se omite y su precio no se valida. Con nombre: solo espacios cuenta como vacío (T27, D1).
+v.setCustomValidity(!p[0]?'':Number.isNaN(n)?'Escribí el precio en pesos enteros, sin centavos. Por ejemplo: 22000 o 22.000.':!n&&v.value?'Ingresá el precio en pesos. Por ejemplo: 22.000.':'')
 if(!p[0])qty[i]=0})
 render()}
 form.oninput()
