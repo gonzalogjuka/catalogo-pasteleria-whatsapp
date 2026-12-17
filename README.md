@@ -6,6 +6,10 @@ Para pastelerías que quieren recibir cantidades, total y fecha de retiro en un 
 
 **[Descargar el generador gratuito](https://github.com/gonzalogjuka/catalogo-pasteleria-whatsapp/releases/latest/download/HornoPedidos.html)**
 
+**[Descargar ficha de productos y precios (PDF editable A4)](https://raw.githubusercontent.com/gonzalogjuka/catalogo-pasteleria-whatsapp/main/ficha-pasteleria.pdf)**
+
+Anotá cada tamaño en una fila y elegí tres opciones para empezar. Guardá el PDF en tu dispositivo o imprimilo. Los datos de la ficha se pasan al generador a mano.
+
 1. Abrí el archivo en el navegador de tu computadora.
 2. Ingresá tu marca, tu WhatsApp comercial y hasta tres productos con precios en pesos argentinos. Para usar menos productos, borrá los nombres que sobren.
 3. Descargá tu catálogo. Probalo en el navegador y compartí el archivo o subilo a tu alojamiento web.
