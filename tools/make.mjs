@@ -8,7 +8,7 @@ let html=read('base.html')+'<header>'
 const must=(re,to)=>{if(!(typeof re=='string'?html.includes(re):re.test(html)))throw Error('make.mjs: no se encontró '+re);html=html.replace(re,()=>to)}
 must('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
 // Colores de marca: la base usa variables CSS (definidas en src/catalogo.css, ajustables desde el editor).
-for(const [a,b] of [['em{color:#b83626','em{color:var(--brand)'],['background:#b83626;color:white','background:var(--brand);color:var(--on-brand)'],['background:#80271e','background:var(--brand-hover)'],['a{color:#aa3025','a{color:var(--brand-dark)'],['linear-gradient(#ffe3d9','linear-gradient(var(--tint)']])must(a,b)
+for(const [a,b] of [['em{color:#b83626','em{color:var(--brand)'],['background:#b83626;color:white','background:var(--brand-btn);color:var(--on-brand)'],['background:#80271e','background:var(--brand-hover)'],['a{color:#aa3025','a{color:var(--brand-dark)'],['linear-gradient(#ffe3d9','linear-gradient(var(--tint)']])must(a,b)
 if(/#b83626|#80271e|#aa3025|#ffe3d9/.test(html.split('</style>')[0]))throw Error('make.mjs: quedó un color de marca fijo en la base')
 must('</style>',src('catalogo.css')+'\n</style>')
 must(/<header>[\s\S]*$/,`<header><b class="logo">✳ HornoPedidos</b>Catálogo gratuito</header>
