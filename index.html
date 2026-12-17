@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HornoPedidos · Catálogo para vender pastelería por WhatsApp</title>
+<meta name="description" content="Mostrá tus tortas y precios en un enlace. Recibí pedidos con cantidades, total y fecha por WhatsApp. Probá el catálogo y pedí una muestra gratis.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#401f21;background:#fff8eb;font:17px/1.48 system-ui}main,header,footer{width:min(1120px,90%);margin:auto}header,section,.row,article{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:24px 0;border-bottom:1px solid #e5cebb}b.logo{font:bold 26px Georgia;letter-spacing:-1px}a{color:#aa3025;font-weight:bold;text-underline-offset:5px}section{padding:60px 0;gap:6%}section>div{flex:1}h1,h2,h3{font: bold clamp(48px,5.3vw,78px)/.99 Georgia;letter-spacing:-.05em;margin:20px 0}em{color:#b83626}p{max-width:45ch}small,label{font-size:14px}strong{font-size:12px;letter-spacing:2px;text-transform:uppercase}button,.cta{display:inline-block;font:inherit;font-weight:650;cursor:pointer;background:#b83626;color:white;padding:14px 24px;border:0;border-radius:50px;text-decoration:none}button:hover,.cta:hover{background:#80271e}.cta{margin:14px 0}aside,form{background:white;border:1px solid #e3cdbd;border-radius:26px;padding:clamp(18px,3vw,36px);width:48%;box-shadow:0 8px #ecd9bf}aside{background:linear-gradient(#ffe3d9,white 38%)}article{padding:14px 0;border-top:1px solid #ebdcd4}article div{flex:1}article button{padding:0;width:36px;height:36px}article span{min-width:12px;text-align:center}svg{width:64px}h2{font-size:clamp(38px,4vw,58px)}h3{font-size:32px;margin:6px 0 22px}input,textarea{font:inherit;max-width:100%;min-width:0;background:#fffdf8;border:1px solid #c9b2a3;padding:10px;border-radius:9px}form input,textarea,form button{display:block;width:100%;margin:5px 0 14px}output{display:block;background:#e7f1de;white-space:pre-line;padding:15px;border-radius:12px;font-size:15px;margin-top:14px}#muestra,footer{border-top:1px solid #e5cebb}footer{padding:30px 0}#status{font-weight:bold}
+@media(max-width:780px){section{display:block;padding:32px 0}aside,form{width:100%;margin-top:30px}header{font-size:13px}b.logo{font-size:21px}article{gap:7px;font-size:15px}svg{width:44px}.row{flex-wrap:wrap}}
+</style>
+<header><b class="logo">✳ HornoPedidos</b><a href="HornoPedidos.html">Generador gratis</a> · <a href="#muestra">Muestra ↘</a></header>
+<main><section><div><strong>Para pastelerías · Argentina</strong>
+<h1>Menos chats.<br>Más tiempo <em>para hornear.</em></h1>
+<p>Compartí un enlace en Instagram. Tus clientes eligen productos, cantidades y fecha de retiro. A vos te llega un solo mensaje por WhatsApp con el total.</p>
+<a class="cta" href="#muestra">Quiero ver mi catálogo →</a><br><small>Primer diseño gratis · Sin tarjeta</small></div>
+<aside id="demo"><strong>Demo interactiva · Probá sumar productos</strong><h3>Pastelería Mora</h3>
+<div id="items"></div><div class="row"><label for="date">Retiro deseado</label><input id="date" type="date"></div>
+<output id="msg" aria-live="polite"></output><small>Vista previa del mensaje. La demo no envía pedidos.</small></aside></section>
+<section id="muestra"><div><strong>Tu catálogo a medida</strong><h2>Empezá con tu producto estrella.</h2>
+<p>Probá el generador gratis. Si querés que lo armemos por vos, por <b>AR$ 25.000 en un solo pago</b> armamos tu catálogo con marca, colores, hasta 12 productos y botón de WhatsApp.</p>
+<p>Incluye un ajuste y el archivo web para conservar. Acordamos la publicación antes del pago. Vos confirmás disponibilidad y cobrás cada pedido.</p></div>
+<aside><strong>Gratis · En tu dispositivo</strong><h3>Armá tu catálogo ahora</h3><p>Cargá tu marca, tu WhatsApp y tus productos. Descargás el archivo listo para compartir. No pedimos registro ni guardamos datos.</p><a class="cta" href="HornoPedidos.html">Abrir el generador →</a></aside></section></main>
+<footer>✳ HornoPedidos · <a href="#demo">Volver a la demo</a></footer>
+<script>
+const by=id=>document.getElementById(id),products=[['Brownies × 6',15000],['Lemon pie',22000],['Cookies × 4',9000]],qty=[1,0,0]
+const money=n=>'$'+n.toLocaleString('es-AR'),date=by('date')
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1)
+date.min=date.value=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-')
+const art=['<path fill="#6f3523" d="M8 28L40 12 72 26V52L40 67 8 54Z"/><path fill="#a65836" d="M8 28L40 12 72 26 40 42Z"/><path stroke="#ffe1ac" stroke-width="5" d="M27 25l7 4m11-9-3 4m9 6 5-3"/>','<path fill="#c67940" d="M7 34Q40 9 73 34L66 54Q40 68 14 54Z"/><ellipse fill="#ffd456" cx="40" cy="34" rx="33" ry="15"/><path fill="#fff9e1" stroke="#d4a367" d="M13 34Q16 22 24 16L30 25 42 9 52 24 58 18 67 34Q40 48 13 34"/>','<circle fill="#ae5a2e" cx="33" cy="33" r="25"/><circle fill="#efac58" cx="48" cy="45" r="25"/><path stroke="#673123" stroke-linecap="round" stroke-width="7" d="M17 30h1m9-12h1m11 22h1m14-9h1m4 17h1m-16 9h1"/>']
+let tested=false
+function track(){}
+function update(){
+let total=0,lines=[]
+products.forEach(([name,price],i)=>{by('q'+i).textContent=qty[i];total+=price*qty[i];if(qty[i])lines.push(qty[i]+' × '+name)})
+by('msg').textContent=total?'¡Hola! Quisiera pedir '+lines.join(', ')+'.\nRetiro: '+(date.value&&date.validity.valid?date.value.split('-').reverse().join('/'):'a coordinar')+' · Total: '+money(total)+'\n¿Me confirmás disponibilidad?':'Sumá un producto para ver el mensaje.'
+}
+products.forEach(([name,price],i)=>{
+let row=document.createElement('article')
+row.innerHTML='<svg aria-hidden="true" viewBox="0 0 80 80">'+art[i]+'</svg><div><b>'+name+'</b><br>'+money(price)+'</div><button aria-label="Restar '+name+'">−</button><span id="q'+i+'"></span><button aria-label="Sumar '+name+'">+</button>'
+row.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{qty[i]=Math.max(0,Math.min(99,qty[i]+(j?1:-1)));update();if(!tested){track('demo');tested=true}})
+by('items').append(row)})
+date.onchange=update;update()
+</script></html>
