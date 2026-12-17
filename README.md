@@ -1,6 +1,8 @@
-﻿# HornoPedidos · Catálogo gratis para WhatsApp
+# HornoPedidos · Catálogo gratis para WhatsApp
 
 Para pastelerías que quieren recibir cantidades, total y fecha de retiro en un solo mensaje.
+
+**[Probar la demo online](https://hornopedidos.pages.dev/?src=github#demo)** · [Crear mi catálogo](https://hornopedidos.pages.dev/HornoPedidos?src=github) · [Ver guía de productos y precios](https://hornopedidos.pages.dev/guia-catalogo-pasteleria?src=github)
 
 **[Descargar el generador gratuito](https://github.com/gonzalogjuka/catalogo-pasteleria-whatsapp/releases/latest/download/HornoPedidos.html)**
 
@@ -16,6 +18,6 @@ El generador funciona en tu dispositivo. El número queda incluido en el archivo
 
 Pedí una muestra sin cargo. Si te gusta, por **AR$ 25.000** en un solo pago incluimos tu marca, colores, hasta 12 productos, un ajuste y el catálogo HTML listo para publicar. Alojamiento y dominio no incluidos.
 
-[Solicitar una muestra gratuita en GitHub](https://github.com/gonzalogjuka/catalogo-pasteleria-whatsapp/issues/new?title=Muestra%20de%20cat%C3%A1logo&body=Rubro%3A%20%0AProducto%20y%20precio%3A%20%0AColores%3A%20)
+[Pedir una muestra por correo](https://hornopedidos.pages.dev/?src=github#muestra)
 
-La solicitud es pública y requiere cuenta de GitHub. Usá datos de ejemplo. No publiques teléfonos, emails, datos de clientes ni información de pago. Respondemos en el mismo hilo.
+Podés preparar la solicitud sin cuenta de GitHub. Revisá el borrador y enviá el correo para completar el pedido. Evitá publicar información personal en los issues.
