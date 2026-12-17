@@ -30,5 +30,6 @@ by('status').textContent='Se abrió tu correo con la solicitud. Envíala para qu
   must('Te mandamos una muestra por email. Si te gusta,', 'Probá el generador gratis. Si querés que lo armemos por vos,')
   html = html.replace(/by\('lead'\)\.onsubmit=[\s\S]*?\n<\/script>/, '</script>')
 }
+html = html.replace('<footer>', "<div style=\"margin:22px 0;padding:18px 0;border-block:1px dashed #bca99c\"><strong>¿Ya tenés un pedido?</strong> <a href=\"planilla-pedidos-tortas.html\">Calculá la seña y el saldo para el retiro →</a></div><footer>")
 writeFileSync('index.html', html)
 console.log('index.html generado', email ? 'con solicitud por email' : 'sin formulario (falta CONTACT_EMAIL)')

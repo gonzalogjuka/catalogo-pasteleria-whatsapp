@@ -4,6 +4,8 @@ Para pastelerías que quieren recibir cantidades, total y fecha de retiro en un 
 
 **[Probar la demo online](https://hornopedidos.pages.dev/?src=github#demo)** · [Crear mi catálogo](https://hornopedidos.pages.dev/HornoPedidos?src=github) · [Ver guía de productos y precios](https://hornopedidos.pages.dev/guia-catalogo-pasteleria?src=github)
 
+**[Planilla gratis para tomar pedidos de tortas por WhatsApp](https://gonzalogjuka.github.io/catalogo-pasteleria-whatsapp/planilla-pedidos-tortas.html)** · Descontá la seña, anotá el retiro y copiá el resumen o imprimilo. Sin registro.
+
 **[Descargar el generador gratuito](https://github.com/gonzalogjuka/catalogo-pasteleria-whatsapp/releases/latest/download/HornoPedidos.html)**
 
 **[Descargar ficha de productos y precios (PDF editable A4)](https://raw.githubusercontent.com/gonzalogjuka/catalogo-pasteleria-whatsapp/main/ficha-pasteleria.pdf)**
