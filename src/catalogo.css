@@ -1,4 +1,4 @@
-:root{--brand:#b83626;--brand-hover:#80271e;--brand-dark:#80271e;--tint:#ffe3d9;--tint-hover:#ffd3c4;--brand-btn:#b83626;--add-bg:#fde9e3;--add-border:#b83626;--bar-ring:none;--on-brand:#fff}
+:root{--brand:#b83626;--brand-hover:#80271e;--brand-dark:#80271e;--tint:#ffe3d9;--tint-hover:#ffd3c4;--brand-btn:#b83626;--add-bg:#fde9e3;--add-border:#b83626;--bar-ring:none;--plus-ring:none;--on-brand:#fff}
 aside:only-child{margin:auto}
 aside{--pad:clamp(18px,3vw,36px);padding:var(--pad)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -8,6 +8,7 @@ article .ctl .minus{background:#fff;color:var(--brand-dark);box-shadow:inset 0 0
 article .ctl .minus:hover{background:var(--tint-hover)}
 article .ctl .add:hover{background:var(--tint)}
 article .ctl .add{width:auto;padding:0 20px;border-radius:50px;font-size:16px;background:var(--add-bg);color:var(--brand-dark);border:1.5px solid var(--add-border);box-shadow:none}
+article .ctl .plus{box-shadow:var(--plus-ring)}
 .ctl .n{min-width:16px;text-align:center;font-weight:700}
 #when{border:0;padding:0;margin:18px 0 0;min-width:0}
 #when legend{font:bold 21px Georgia;letter-spacing:-.02em;padding:0;margin-bottom:10px}
