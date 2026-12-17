@@ -35,3 +35,5 @@ article>div:not(.ctl){min-width:0;overflow-wrap:anywhere}
 #bar button{flex:none;box-shadow:var(--bar-ring)}
 #bar button:disabled{box-shadow:none}
 @media(max-width:370px){#bar{gap:8px}#bar button{font-size:15px;padding:12px 14px}#sum b{font-size:18px}}
+form select{display:block;width:100%;margin:5px 0 4px;font:inherit;color:inherit;background:#fffdf8;border:1px solid #c9b2a3;padding:10px;border-radius:9px}
+#senahint{display:block;margin-bottom:14px}

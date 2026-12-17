@@ -52,6 +52,7 @@ for(const k in vars)document.documentElement.style.setProperty(k,vars[k])}
 form.elements.color.oninput=e=>{theme(e.target.value);e.stopPropagation()}
 form.oninput=()=>{
 by('demo').querySelector('h3').textContent=form.elements.shop.value
+sena=[30,50].includes(+form.elements.sena.value)?+form.elements.sena.value:0
 products.forEach((p,i)=>{
 const v=form.elements['v'+i],n=parsePrice(v.value)
 p[0]=form.elements['p'+i].value.trim();p[1]=n||0
@@ -67,7 +68,9 @@ form.oninput()
 const tel=checkPhone()
 if(!form.reportValidity()||!products[0][0]||!tel)return
 const root=document.documentElement.cloneNode(true)
-for(const s of ['#editor','#builder','header','meta[name=description]','link[rel=canonical]'])root.querySelector(s)?.remove()
+// La tarjeta QR (librería, fuente, estilos y hojas para imprimir) es solo del editor: no va en la carta.
+for(const s of ['#editor','#builder','#qrlib','#tarjeta','#tarjeta-css','#tarjetas','#tarjeta-page','header','meta[name=description]','link[rel=canonical]'])root.querySelector(s)?.remove()
+root.classList.remove('imp')
 root.querySelector('title').textContent=form.elements.shop.value
 root.querySelector('strong').textContent='Elegí tu pedido'
 for(const s of ['#items','#msg','#chips','#sum','#sr'])root.querySelector(s).replaceChildren()
@@ -77,7 +80,7 @@ root.querySelector('#send').dataset.phone=tel
 // Nombres intactos (&, <, >, comillas): JSON con < escapado para que nada cierre el <script>; se muestran con textContent.
 const list=JSON.stringify(products.filter(p=>p[0]).map(([n,v])=>[n,v])).replace(/</g,'\\u003c')
 const script=root.querySelector('#catalogo')
-script.textContent=script.textContent.replace(/\/\*P\*\/[\s\S]*?\/\*P\*\//,()=>'/*P*/'+list+'/*P*/')
+script.textContent=script.textContent.replace(/\/\*P\*\/[\s\S]*?\/\*P\*\//,()=>'/*P*/'+list+'/*P*/').replace(/\/\*S\*\/\d+\/\*S\*\//,'/*S*/'+sena+'/*S*/')
 const a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob(['<!doctype html>',root.outerHTML],{type:'text/html;charset=utf-8'}))
 a.download='mi-carta.html'

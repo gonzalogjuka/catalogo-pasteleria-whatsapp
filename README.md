@@ -27,3 +27,7 @@ Pedí una muestra sin cargo. Si te gusta, por **AR$ 25.000** en un solo pago inc
 [Pedir una muestra por correo](https://hornopedidos.pages.dev/?src=github#muestra)
 
 Podés preparar la solicitud sin cuenta de GitHub. Revisá el borrador y enviá el correo para completar el pedido. Evitá publicar información personal en los issues.
+
+## Créditos
+
+El QR de la tarjeta para el mostrador se arma en tu dispositivo con qrcode-generator 1.4.4 de Kazuhiko Arase (licencia MIT, `vendor/qrcode-generator/LICENSE`). La tarjeta usa la fuente Fraunces (SIL Open Font License 1.1, `vendor/fraunces/OFL.txt`). «QR Code» es una marca registrada de DENSO WAVE INCORPORATED.
