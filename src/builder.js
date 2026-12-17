@@ -36,7 +36,7 @@ function theme(h){
 const c=rgb(h),W=[255,255,255],K=[0,0,0],ink=rgb('#401f21'),tint=mix(c,W,.85)
 const light=ratio(c,W)<ratio(c,ink)
 let dark=c;for(let t=.1;ratio(dark,tint)<4.5&&t<=1;t+=.1)dark=mix(c,K,t)
-const vars={'--brand':h,'--brand-hover':hex(light?mix(c,W,.3):mix(c,K,.3)),'--brand-dark':hex(dark),'--tint':hex(tint),'--tint-hover':hex(mix(c,W,.75)),'--on-brand':light?'#401f21':'#fff'}
+const vars={'--brand':h,'--brand-hover':hex(light?mix(c,W,.3):mix(c,K,.3)),'--brand-dark':hex(dark),'--tint':hex(tint),'--tint-hover':hex(mix(c,W,.75)),'--add-bg':hex(mix(c,W,.9)),'--on-brand':light?'#401f21':'#fff'}
 for(const k in vars)document.documentElement.style.setProperty(k,vars[k])}
 form.elements.color.oninput=e=>{theme(e.target.value);e.stopPropagation()}
 form.oninput=()=>{
