@@ -1,4 +1,4 @@
-:root{--brand:#b83626;--brand-hover:#80271e;--brand-dark:#80271e;--tint:#ffe3d9;--tint-hover:#ffd3c4;--brand-btn:#b83626;--add-bg:#fde9e3;--add-border:#b83626;--bar-ring:none;--plus-ring:none;--on-brand:#fff}
+:root{--brand:#b83626;--brand-hover:#80271e;--brand-dark:#80271e;--tint:#ffe3d9;--tint-hover:#ffd3c4;--brand-btn:#b83626;--add-bg:#fde9e3;--add-border:#b83626;--bar-ring:inset 0 0 0 2px #fff8eb;--plus-ring:none;--on-brand:#fff}
 aside:only-child{margin:auto}
 aside{--pad:clamp(18px,3vw,36px);padding:var(--pad)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -33,4 +33,5 @@ output.flash{animation:flash 1.4s}
 article>div:not(.ctl){min-width:0;overflow-wrap:anywhere}
 #sum{flex:1;min-width:0;overflow-wrap:anywhere}
 #bar button{flex:none;box-shadow:var(--bar-ring)}
+#bar button:disabled{box-shadow:none}
 @media(max-width:370px){#bar{gap:8px}#bar button{font-size:15px;padding:12px 14px}#sum b{font-size:18px}}
