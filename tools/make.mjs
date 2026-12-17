@@ -19,8 +19,8 @@ must(/<header>[\s\S]*$/,`<header><b class="logo">✳ HornoPedidos</b><a href="ht
 <label>Color de tu marca<input name="color" type="color" value="#b83626"></label>
 <p id="hint">Elegí hasta tres productos. Usá pesos enteros. Para no usar uno, borrá su nombre.</p>
 <div id="fields"></div>
-<button>Descargar catálogo HTML</button>
-<small>El archivo incluye tu número comercial. Compartilo solo si querés hacerlo público. Se genera en tu dispositivo.</small></form>
+<button>Descargar mi carta</button>
+<small>Tu carta incluye tu número comercial. Compartila solo si querés hacerlo público. Se arma en tu dispositivo.</small></form>
 <aside id="demo"><strong>Vista previa · Probá sumar productos</strong><h3>Pastelería Mora</h3>
 <div id="items"></div>
 <fieldset id="when"><legend>¿Cuándo lo retirás?</legend><div id="chips"></div>

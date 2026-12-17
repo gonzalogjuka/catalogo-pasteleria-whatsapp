@@ -80,6 +80,6 @@ const script=root.querySelector('#catalogo')
 script.textContent=script.textContent.replace(/\/\*P\*\/[\s\S]*?\/\*P\*\//,()=>'/*P*/'+list+'/*P*/')
 const a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob(['<!doctype html>',root.outerHTML],{type:'text/html;charset=utf-8'}))
-a.download='mi-catalogo.html'
+a.download='mi-carta.html'
 a.click()
 setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
