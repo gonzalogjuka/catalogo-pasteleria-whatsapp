@@ -11,7 +11,7 @@ must('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
 for(const [a,b] of [['em{color:#b83626','em{color:var(--brand)'],['background:#b83626;color:white','background:var(--brand-btn);color:var(--on-brand)'],['background:#80271e','background:var(--brand-hover)'],['a{color:#aa3025','a{color:var(--brand-dark)'],['linear-gradient(#ffe3d9','linear-gradient(var(--tint)']])must(a,b)
 if(/#b83626|#80271e|#aa3025|#ffe3d9/.test(html.split('</style>')[0]))throw Error('make.mjs: quedó un color de marca fijo en la base')
 must('</style>',src('catalogo.css')+'\n</style>')
-must(/<header>[\s\S]*$/,`<header><b class="logo">✳ HornoPedidos</b>Catálogo gratuito</header>
+must(/<header>[\s\S]*$/,`<header><b class="logo">✳ HornoPedidos</b><a href="https://hornopedidos.pages.dev/HornoPedidos">Versión original en hornopedidos.pages.dev</a></header>
 <main><section><form id="editor"><h3>Armá tu carta</h3>
 <label>Nombre del negocio<input required maxlength="60" name="shop" value="Pastelería Mora"></label>
 <label>WhatsApp comercial, con código de área<input required name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="11 2345-6789" aria-describedby="phonehint"></label>

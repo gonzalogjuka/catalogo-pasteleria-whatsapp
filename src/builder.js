@@ -67,7 +67,7 @@ form.oninput()
 const tel=checkPhone()
 if(!form.reportValidity()||!products[0][0]||!tel)return
 const root=document.documentElement.cloneNode(true)
-for(const s of ['#editor','#builder','header','meta[name=description]'])root.querySelector(s)?.remove()
+for(const s of ['#editor','#builder','header','meta[name=description]','link[rel=canonical]'])root.querySelector(s)?.remove()
 root.querySelector('title').textContent=form.elements.shop.value
 root.querySelector('strong').textContent='Elegí tu pedido'
 for(const s of ['#items','#msg','#chips','#sum','#sr'])root.querySelector(s).replaceChildren()
