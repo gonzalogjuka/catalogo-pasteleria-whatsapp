@@ -1,0 +1,39 @@
+// Genera HornoPedidos.html (generador + catálogo descargable). Uso, desde la raíz del repo: node tools/make.mjs
+// Base (head y estilos): src/base.html. Catálogo: src/catalogo.{css,js}. Editor: src/builder.js.
+
+import {readFileSync,writeFileSync} from "node:fs"
+const read=f=>readFileSync(new URL('../src/'+f,import.meta.url),'utf8')
+const src=f=>read(f).trim()
+let html=read('base.html')+'<header>'
+const must=(re,to)=>{if(!(typeof re=='string'?html.includes(re):re.test(html)))throw Error('make.mjs: no se encontró '+re);html=html.replace(re,()=>to)}
+must('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
+// Colores de marca: la base usa variables CSS (definidas en src/catalogo.css, ajustables desde el editor).
+for(const [a,b] of [['em{color:#b83626','em{color:var(--brand)'],['background:#b83626;color:white','background:var(--brand);color:var(--on-brand)'],['background:#80271e','background:var(--brand-hover)'],['a{color:#aa3025','a{color:var(--brand-dark)'],['linear-gradient(#ffe3d9','linear-gradient(var(--tint)']])must(a,b)
+if(/#b83626|#80271e|#aa3025|#ffe3d9/.test(html.split('</style>')[0]))throw Error('make.mjs: quedó un color de marca fijo en la base')
+must('</style>',src('catalogo.css')+'\n</style>')
+must(/<header>[\s\S]*$/,`<header><b class="logo">✳ HornoPedidos</b>Catálogo gratuito</header>
+<main><section><form id="editor"><h3>Armá tu carta</h3>
+<label>Nombre del negocio<input required maxlength="60" name="shop" value="Pastelería Mora"></label>
+<label>WhatsApp comercial, con código de área<input required name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="11 2345-6789" aria-describedby="phonehint"></label>
+<small id="phonehint">Sin 0 ni 15. Si es de otro país, empezá con +.</small>
+<label>Color de tu marca<input name="color" type="color" value="#b83626"></label>
+<p id="hint">Elegí hasta tres productos. Usá pesos enteros. Para no usar uno, borrá su nombre.</p>
+<div id="fields"></div>
+<button>Descargar catálogo HTML</button>
+<small>El archivo incluye tu número comercial. Compartilo solo si querés hacerlo público. Se genera en tu dispositivo.</small></form>
+<aside id="demo"><strong>Vista previa · Probá sumar productos</strong><h3>Pastelería Mora</h3>
+<div id="items"></div>
+<fieldset id="when"><legend>¿Cuándo lo retirás?</legend><div id="chips"></div>
+<button type="button" class="link" id="other">Elegir otra fecha</button><input id="date" type="date" hidden aria-label="Fecha de retiro"></fieldset>
+<output id="msg"></output>
+<div id="sr" class="sr" aria-live="polite"></div>
+<div id="bar"><p id="sum"></p><button id="send" data-phone="" aria-describedby="sum">Pedir por WhatsApp</button></div>
+</aside></section></main>
+<script id="catalogo">
+${src('catalogo.js')}
+</script><script id="builder">
+${src('builder.js')}
+</script></html>`)
+for(const m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new Function(m[1])
+writeFileSync('HornoPedidos.html',html)
+console.log('HornoPedidos.html generado')
