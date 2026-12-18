@@ -11,24 +11,40 @@
 *{box-sizing:border-box}body{margin:auto;width:min(92%,1010px);background:#fff9ed;color:#391f1e;font:16px/1.5 system-ui}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:22px 0;border-bottom:1px solid #d9cbbb}a{color:#9b301e;text-underline-offset:4px;font-weight:650}header a{font:bold 22px Georgia;text-decoration:none}h1,h2{font:bold clamp(34px,5.4vw,60px)/1.03 Georgia;letter-spacing:-.035em;margin:35px 0 12px}h2{font-size:27px;margin:0 0 14px}p{margin:8px 0 18px}button,input,textarea{font:inherit;color:inherit}button{background:#ae311f;color:white;border:0;border-radius:30px;font-weight:bold;cursor:pointer;padding:12px 19px}button.alt{background:transparent;color:#8c2a1c;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}section{align-items:flex-start;gap:5%;margin-top:32px}form{flex:1;min-width:0}label{display:block;font-weight:650;margin-bottom:14px;flex:1;min-width:0}input,textarea{display:block;width:100%;min-width:0;background:#fffefb;border:1px solid #aa9381;border-radius:9px;padding:10px;margin-top:4px;font-weight:400}textarea{resize:vertical}aside{width:43%;background:#fff;padding:28px;box-shadow:0 5px 19px #52260012;border-top:6px solid #245439;overflow-wrap:anywhere}aside b{font:700 32px Georgia;color:#245439}pre{white-space:pre-wrap;font:inherit;line-height:1.7;padding:16px 0;border-block:1px dashed #bcad9b}nav{flex-wrap:wrap;gap:5px}small,output{display:block;font-size:14px}output{margin-top:10px;color:#803123}footer{border-top:1px solid #d9cbbb;margin:30px 0;padding:24px 0;max-width:760px}input:focus,textarea:focus,button:focus-visible{outline:3px solid #357054;outline-offset:2px}
 @media(max-width:690px){section{display:block}aside{width:100%;margin-top:22px;padding:20px}.row{gap:10px}header a{font-size:18px}header button.alt{font-size:14px}input{padding:8px 5px}h1{margin-top:22px}}
 @media print{body{width:100%;background:white}header,h1,main>p,form,footer,nav,output,aside small,textarea{display:none}aside{width:100%;box-shadow:none}pre{font-size:18px}}
+
+.registro{margin:24px 0;padding:20px;background:#fff;border:1px solid #dbcac0;border-radius:14px;overflow-wrap:anywhere}
+.registro summary{font-weight:700;cursor:pointer;line-height:1.5;padding:10px 0}
+.registro textarea{width:100%;margin:10px 0}
+.registro button,#save{max-width:100%;white-space:normal;min-height:44px;margin:6px 0}
+.registro article{padding:16px 0;border-top:1px solid #dbcac0;white-space:pre-line}
+.registro select{display:block;min-height:44px;font:inherit;margin-top:8px;border-radius:8px;padding:6px;background:white}
+@media print{.registro,#save{display:none!important}}
 </style></head>
 <body><header><a href="./">✳ HornoPedidos</a><button class="alt" id="share">Compartir planilla</button></header>
 <p class="orig">Copia de demostración. Versión original: <a href="https://hornopedidos.pages.dev/planilla-pedidos-tortas">hornopedidos.pages.dev/planilla-pedidos-tortas</a></p>
 <output id="notice" role="status"></output><textarea id="url" hidden readonly aria-label="Enlace de la planilla" style="display:none"></textarea>
+<details class="registro"><summary>Pegar pedido de WhatsApp</summary>
+<label>Pegá el mensaje de tu carta sin agregar datos personales<textarea autocomplete="off" id="incoming" rows="4" placeholder="¡Hola! Quisiera pedir…"></textarea></label>
+<button type="button" id="parse">Completar pedido</button>
+<output id="feedback" role="status"></output></details>
 <main><h1>Planilla para pedidos de tortas</h1>
 <p>Anotá lo acordado, descontá la seña y copiá el resumen para WhatsApp.</p>
 <section><form autocomplete="off">
-<label>Torta y tamaño<input id="cake" required maxlength="85" placeholder="Chocotorta de 12 porciones"></label>
+<label>Torta y tamaño<input id="cake" required maxlength="3000" placeholder="Chocotorta de 12 porciones"></label>
 <label>Detalles del pedido<textarea id="detail" rows="2" maxlength="250" placeholder="Con frutillas y cartel de cumpleaños"></textarea></label>
 <div class="row"><label>Total (AR$)<input id="total" required inputmode="numeric" placeholder="45.000"></label>
 <label>Seña recibida<input id="deposit" inputmode="numeric" placeholder="0"></label></div>
 <div class="row"><label>Día de retiro<input id="day" type="date" required></label><label>Hora<input id="time" type="time" required></label></div>
-<small>Usá pesos enteros, por ejemplo 45000 o 45.000. Los datos quedan en esta pestaña. Guardá el resumen antes de salir.</small>
+<small>Usá pesos enteros, por ejemplo 45000 o 45.000. Para conservarlo en este dispositivo, elegí Guardar pedido.</small>
 <button class="alt" type="reset">Limpiar pedido</button></form>
 <aside><h2>Resumen del pedido</h2><small>Saldo al retirar</small><b id="balance">—</b>
-<pre id="summary"></pre><nav><button id="copy">Copiar pedido</button><button id="print" class="alt">Imprimir</button></nav>
+<pre id="summary"></pre><nav><button type="button" id="save">Guardar pedido</button><button id="copy">Copiar pedido</button><button id="print" class="alt">Imprimir</button></nav>
 <output id="msg" role="status"></output><textarea id="manual" readonly style="display:none" aria-label="Pedido para copiar"></textarea>
-</aside></section></main>
+</aside></section><div class="registro"><h2>Mis pedidos</h2>
+<p>Solo se guardan en este navegador. Si compartís el dispositivo, otras personas podrían verlos. Descargá una copia antes de borrar los datos del navegador.</p>
+<output id="saved" role="status"></output><div id="orders"></div>
+<button id="csv">Descargar para Excel o Google Sheets</button>
+<button id="clear" class="alt">Borrar todo</button></div></main>
 <footer><h2>¿Cómo calculo el saldo de una torta?</h2>
 <p>Restá del total lo que ya recibiste. Si la torta cuesta $45.000 y te pagaron $15.000 de seña, al retirar quedan $30.000. Si todavía no te pagaron, dejá la seña en blanco.</p>
 <p>La planilla no cobra ni reserva fechas. Compartir la planilla envía solo el enlace vacío.</p>
@@ -41,6 +57,7 @@ function amount(s){
  if(!/^(?:\d+|\d{1,3}([. ])\d{3}(?:\1\d{3})*)$/.test(t))return NaN
  const n=Number(t.replace(/[. ]/g,''));return Number.isSafeInteger(n)?n:NaN
 }
+let number='',requested=''
 function update(){
  const cake=el('cake').value.trim(),price=amount(el('total').value),paid=amount(el('deposit').value.trim()||'0'),day=el('day').value,time=el('time').value
  el('cake').setCustomValidity(cake?'':'Ingresá la torta y el tamaño.')
@@ -48,12 +65,12 @@ function update(){
  el('deposit').setCustomValidity(!Number.isFinite(paid)?'Revisá el importe de la seña.':paid>price?'La seña supera el total.':'')
  const valid=price>0&&paid>=0&&paid<=price
  el('balance').textContent=valid?money(price-paid):'—'
- el('summary').textContent=[cake||'Tu torta',el('detail').value.trim(),'Retiro: '+(day?day.split('-').reverse().join('/'):'a definir')+(time?' a las '+time:''),
+ el('summary').textContent=[number&&'Pedido N.º '+number,cake||'Tu torta',el('detail').value.trim(),'Retiro: '+(day?day.split('-').reverse().join('/'):'a definir')+(time?' a las '+time:''),
  valid?'Total: '+money(price)+'\nSeña recibida: '+money(paid)+'\nSaldo: '+money(price-paid):'Completá los importes para ver el saldo.'].filter(Boolean).join('\n')
  el('msg').textContent=el('deposit').validationMessage||(el('total').value?el('total').validationMessage:'')
  el('manual').style.display='none'
 }
-form.oninput=update;form.onreset=()=>setTimeout(update);form.onsubmit=e=>e.preventDefault();update()
+form.oninput=update;form.onreset=()=>{number=requested=el('incoming').value=el('feedback').textContent='';setTimeout(update)};form.onsubmit=e=>e.preventDefault();update()
 async function copyText(text,status,manual){
  try{await navigator.clipboard.writeText(text);el(status).textContent='Copiado. Ya podés pegarlo en WhatsApp.'}
  catch{const t=el(manual);t.hidden=false;t.style.display='block';t.value=text;t.select();el(status).textContent='Copiá el texto seleccionado.'}
@@ -62,4 +79,102 @@ el('copy').onclick=()=>{update();if(form.reportValidity())copyText(el('summary')
 el('print').onclick=()=>{update();if(form.reportValidity())window.print()}
 if(location.hash==='#compartida')document.querySelector('footer a').href='https://hornopedidos.pages.dev/?src=planilla-ref#muestra'
 el('share').onclick=()=>copyText(document.querySelector('link[rel=canonical]').href+'#compartida','notice','url')
+
+function pickup(text){
+ const today=new Date()
+ for(let i=0;i<=90;i++){
+  const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i)
+  const dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0')
+  if(text===d.toLocaleDateString('es-AR',{weekday:'long'})+' '+dd+'/'+mm)return d.getFullYear()+'-'+mm+'-'+dd
+ }
+ return ''
+}
+el('parse').onclick=()=>{
+ const text=el('incoming').value.trim()
+ const match=/^¡Hola! Quisiera pedir ([1-9]\d* × .+)\.\nRetiro: (elegí una fecha|[a-záéíóú]+ \d\d\/\d\d) · Total: (\$[\d. ]+)(?:\nSeña \((30|50) %\): (\$[\d. ]+)\nSaldo al retirar: (\$[\d. ]+))?\n(?:Pedido N.º (\d{4}) · )?¿Me confirmás disponibilidad\?(?:\n\(pedido desde la tarjeta QR\))?$/.exec(text)
+ const feedback=el('feedback')
+ feedback.textContent='No reconocí el pedido. Pegá el mensaje completo de tu carta o completá los datos a mano.'
+ if(!match)return
+ const [,items,date,total,percent,deposit,balance,id]=match
+ const price=amount(total),due=percent?amount(deposit):0
+ if(!(price>0)||items.length>el('cake').maxLength)return
+ if(percent&&(!id||due!==Math.round(price*Number(percent)/100)||amount(balance)!==price-due))return
+ if([...form.querySelectorAll('input,textarea')].some(e=>e.value)&&!confirm('¿Reemplazar el pedido que estás completando?'))return
+ form.reset()
+ number=id||''
+ requested=percent?due:''
+ el('cake').value=items
+ el('total').value=price
+ el('day').value=pickup(date)
+ feedback.textContent=(number?'Pedido N.º '+number+'. ':'')+(percent?'Seña solicitada '+money(due)+'. Anotala como recibida solo si te pagaron. ':'')+(el('day').value?'Revisá el día de retiro. ':'Retiro: '+date+'. Completá el día. ')+'Agregá la hora y guardá el pedido.'
+ update()
+}
+const storageKey='hp.pedidos.v1'
+const states=['A confirmar','Confirmado','Entregado']
+function readOrders(){
+ const rows=JSON.parse(localStorage.getItem(storageKey)||'[]')
+ if(!Array.isArray(rows))throw Error()
+ return rows
+}
+function renderOrders(rows){
+ const list=el('orders')
+ list.textContent=rows.length?'':'Todavía no guardaste pedidos.'
+ el('csv').disabled=el('clear').disabled=!rows.length
+ rows.forEach((row,i)=>{
+  const card=document.createElement('article'),select=document.createElement('select')
+  card.textContent=[row.id&&'N.º '+row.id,row.items,row.details,row.day.split('-').reverse().join('/')+' · '+row.time,'Total '+money(row.total)+' · Seña recibida '+money(row.paid)+' · Saldo '+money(row.total-row.paid)].filter(Boolean).join('\n')
+  select.setAttribute('aria-label','Estado de '+row.items)
+  states.forEach(s=>select.add(new Option(s,s,false,row.state===s)))
+  select.onchange=()=>withOrders(current=>{
+   if(JSON.stringify(current[i])!==JSON.stringify(row)){renderOrders(current);return 'La lista cambió. Revisá el pedido.'}
+   current[i].state=select.value
+   persist(current)
+   return 'Estado actualizado.'
+  })
+  card.append(select)
+  list.append(card)
+ })
+}
+function persist(rows){
+ if(rows.length)localStorage.setItem(storageKey,JSON.stringify(rows))
+ else localStorage.removeItem(storageKey)
+ renderOrders(rows)
+}
+function withOrders(action){
+ try{el('saved').textContent=action(readOrders())||''}
+ catch{
+  el('saved').textContent='No se pudo leer o guardar la lista. Copiá el resumen antes de salir.'
+  try{renderOrders(readOrders())}catch{}
+ }
+}
+withOrders(renderOrders)
+window.addEventListener('storage',e=>{if(e.key===storageKey||!e.key)withOrders(renderOrders)})
+el('save').onclick=()=>{
+ update()
+ if(!form.reportValidity())return
+ withOrders(rows=>{
+  const row={id:number,items:el('cake').value.trim(),details:el('detail').value.trim(),day:el('day').value,time:el('time').value,total:amount(el('total').value),requested,paid:amount(el('deposit').value.trim()||'0'),state:states[0]}
+  if(rows.some(r=>number?r.id===number:r.items===row.items&&r.day===row.day&&r.time===row.time)&&!confirm('Hay un pedido parecido. ¿Guardar otro?'))return 'No se agregó otro pedido.'
+  persist([row,...rows])
+  form.reset()
+  return 'Pedido guardado en Mis pedidos.'
+ })
+ el('saved').scrollIntoView({block:'center'})
+}
+el('clear').onclick=()=>withOrders(rows=>{
+ if(rows.length&&confirm('¿Borrar todos los pedidos guardados en este navegador?')){persist([]);return 'Lista borrada.'}
+})
+el('csv').onclick=()=>withOrders(rows=>{
+ const table=[['N.º','Productos','Detalles','Día','Hora','Total','Seña solicitada','Seña recibida','Saldo','Estado'],...rows.map(r=>[r.id,r.items,r.details,r.day,r.time,r.total,r.requested,r.paid,r.total-r.paid,r.state])]
+ const quote=value=>{
+  const s=String(value)
+  return '"'+(/^[\s\x00-\x1f]*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'
+ }
+ const csv=table.map(row=>row.map(quote).join(';')).join('\r\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+ link.download='mis-pedidos.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+})
 </script></body></html>
