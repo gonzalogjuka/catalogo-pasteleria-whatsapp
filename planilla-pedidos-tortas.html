@@ -19,6 +19,14 @@
 .registro article{padding:16px 0;border-top:1px solid #dbcac0;white-space:pre-line}
 .registro select{display:block;min-height:44px;font:inherit;margin-top:8px;border-radius:8px;padding:6px;background:white}
 @media print{.registro,#save{display:none!important}}
+
+form button[type=reset]{min-height:44px}
+#erase{box-sizing:border-box;width:min(300px,88vw);max-width:88vw;border:0;border-radius:18px;padding:22px;background:#fffaf5;color:#391f1e;margin:auto}
+#erase::backdrop{background:rgba(40,18,18,.55)}
+#erase h2{font:700 24px/1.15 Georgia,serif;margin:0 0 18px}
+#erase button{display:block;width:100%;min-height:48px;font:600 16px/1.3 system-ui;border-radius:30px;border:1px solid #922618;background:#922618;color:white;padding:10px}
+#erase #discard{margin-top:12px;background:white;color:#922618}
+#erase button:focus-visible{outline:3px solid #245439;outline-offset:2px}
 </style></head>
 <body><header><a href="./">✳ HornoPedidos</a><button class="alt" id="share">Compartir planilla</button></header>
 <p class="orig">Copia de demostración. Versión original: <a href="https://hornopedidos.pages.dev/planilla-pedidos-tortas">hornopedidos.pages.dev/planilla-pedidos-tortas</a></p>
@@ -37,6 +45,11 @@
 <div class="row"><label>Día de retiro<input id="day" type="date" required></label><label>Hora<input id="time" type="time" required></label></div>
 <small>Usá pesos enteros, por ejemplo 45000 o 45.000. Para conservarlo en este dispositivo, elegí Guardar pedido.</small>
 <button class="alt" type="reset">Limpiar pedido</button></form>
+<dialog id="erase" aria-labelledby="erase-title">
+<h2 id="erase-title">¿Borrar los datos del pedido?</h2>
+<button type="button" id="keep" autofocus>Seguir editando</button>
+<button type="button" id="discard">Borrar pedido</button>
+</dialog>
 <aside><h2>Resumen del pedido</h2><small>Saldo al retirar</small><b id="balance">—</b>
 <pre id="summary"></pre><nav><button type="button" id="save">Guardar pedido</button><button id="copy">Copiar pedido</button><button id="print" class="alt">Imprimir</button></nav>
 <output id="msg" role="status"></output><textarea id="manual" readonly style="display:none" aria-label="Pedido para copiar"></textarea>
@@ -70,6 +83,19 @@ function update(){
  el('msg').textContent=el('deposit').validationMessage||(el('total').value?el('total').validationMessage:'')
  el('manual').style.display='none'
 }
+const resetButton=form.querySelector('button[type=reset]')
+const erase=el('erase')
+resetButton.onclick=e=>{
+ if(!number&&requested===''&&!el('incoming').value&&![...form.querySelectorAll('input,textarea')].some(field=>field.value))return
+ e.preventDefault()
+ erase.showModal()
+}
+el('keep').onclick=()=>erase.close()
+el('discard').onclick=()=>{
+ erase.close()
+ form.reset()
+}
+erase.onclose=()=>resetButton.focus()
 form.oninput=update;form.onreset=()=>{number=requested=el('incoming').value=el('feedback').textContent='';setTimeout(update)};form.onsubmit=e=>e.preventDefault();update()
 async function copyText(text,status,manual){
  try{await navigator.clipboard.writeText(text);el(status).textContent='Copiado. Ya podés pegarlo en WhatsApp.'}
@@ -92,14 +118,14 @@ function pickup(text){
 el('parse').onclick=()=>{
  const text=el('incoming').value.trim()
  const match=/^¡Hola! Quisiera pedir ([1-9]\d* × .+)\.\nRetiro: (elegí una fecha|[a-záéíóú]+ \d\d\/\d\d) · Total: (\$[\d. ]+)(?:\nSeña \((30|50) %\): (\$[\d. ]+)\nSaldo al retirar: (\$[\d. ]+))?\n(?:Pedido N.º (\d{4}) · )?¿Me confirmás disponibilidad\?(?:\n\(pedido desde la tarjeta QR\))?$/.exec(text)
- const feedback=el('feedback')
+ const feedback=el('feedback'),previous=feedback.textContent
  feedback.textContent='No reconocí el pedido. Pegá el mensaje completo de tu carta o completá los datos a mano.'
  if(!match)return
  const [,items,date,total,percent,deposit,balance,id]=match
  const price=amount(total),due=percent?amount(deposit):0
  if(!(price>0)||items.length>el('cake').maxLength)return
  if(percent&&(!id||due!==Math.round(price*Number(percent)/100)||amount(balance)!==price-due))return
- if([...form.querySelectorAll('input,textarea')].some(e=>e.value)&&!confirm('¿Reemplazar el pedido que estás completando?'))return
+ if([...form.querySelectorAll('input,textarea')].some(e=>e.value)&&!confirm('¿Reemplazar el pedido que estás completando?')){feedback.textContent=previous;return}
  form.reset()
  number=id||''
  requested=percent?due:''
