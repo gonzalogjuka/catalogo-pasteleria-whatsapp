@@ -3,10 +3,12 @@ const products=/*P*/[["Brownies × 6",15000],["Lemon pie",22000],["Cookies × 4"
 const qty=products.map(()=>0)
 // Seña sugerida por la pastelería (0, 30 o 50 %), número de pedido corto y origen QR (T33). Nada sale del dispositivo.
 let sena=/*S*/0/*S*/
-const pedido=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000)
+// Número nuevo para cada pedido enviado, distinto del anterior (Operaciones, r184).
+const nuevoPedido=(prev)=>{let n;do n=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);while(n===prev);return n}
+let pedido=nuevoPedido()
 const desdeQR=new URLSearchParams(location.search).get('src')=='qr'
-// Seña redondeada a pesos enteros; el saldo es siempre total − seña.
-const señaSaldo=total=>{if(!sena)return '';const s=Math.round(total*sena/100);return '\nSeña ('+sena+' %): '+money(s)+' · Saldo al retirar: '+money(total-s)}
+// Seña redondeada a pesos enteros; el saldo es siempre total − seña. En líneas separadas para que no se corte en el celular (Diseño, r183).
+const señaSaldo=total=>{if(!sena)return '';const s=Math.round(total*sena/100);return '\nSeña ('+sena+' %): '+money(s)+'\nSaldo al retirar: '+money(total-s)}
 const money=n=>'$'+n.toLocaleString('es-AR')
 const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado']
 const art=['<path fill="#6f3523" d="M8 28L40 12 72 26V52L40 67 8 54Z"/><path fill="#a65836" d="M8 28L40 12 72 26 40 42Z"/><path stroke="#ffe1ac" stroke-width="5" d="M27 25l7 4m11-9-3 4m9 6 5-3"/>','<path fill="#c67940" d="M7 34Q40 9 73 34L66 54Q40 68 14 54Z"/><ellipse fill="#ffd456" cx="40" cy="34" rx="33" ry="15"/><path fill="#fff9e1" stroke="#d4a367" d="M13 34Q16 22 24 16L30 25 42 9 52 24 58 18 67 34Q40 48 13 34"/>','<circle fill="#ae5a2e" cx="33" cy="33" r="25"/><circle fill="#efac58" cx="48" cy="45" r="25"/><path stroke="#673123" stroke-linecap="round" stroke-width="7" d="M17 30h1m9-12h1m11 22h1m14-9h1m4 17h1m-16 9h1"/>']
@@ -66,6 +68,6 @@ by('when').scrollIntoView({behavior:'smooth',block:'center'})
 ;(date.hidden?document.querySelector('.chip'):date).focus({preventScroll:true})
 say('Elegí cuándo lo retirás')
 return}
-if(send.dataset.phone)location.href='https://wa.me/'+send.dataset.phone+'?text='+encodeURIComponent(by('msg').textContent)
+if(send.dataset.phone){location.href='https://wa.me/'+send.dataset.phone+'?text='+encodeURIComponent(by('msg').textContent);pedido=nuevoPedido(pedido);update()}
 else{const m=by('msg');m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');m.scrollIntoView({behavior:'smooth',block:'center'});say('Vista previa: así te llega el pedido por WhatsApp')}}
 render()

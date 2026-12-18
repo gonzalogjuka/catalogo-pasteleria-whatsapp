@@ -19,7 +19,7 @@ must(/<header>[\s\S]*$/,`<header><b class="logo">✳ HornoPedidos</b><a href="ht
 <small id="phonehint">Sin 0 ni 15. Si es de otro país, empezá con +.</small>
 <label>Color de tu marca<input name="color" type="color" value="#b83626"></label>
 <label>Seña para confirmar el pedido<select name="sena" aria-describedby="senahint"><option value="0">Sin seña</option><option value="30">30 % del total</option><option value="50">50 % del total</option></select></label>
-<small id="senahint">El mensaje muestra la seña y el saldo a pagar al retirar.</small>
+<small id="senahint">Si elegís una seña, el mensaje muestra cuánto pagar ahora y el saldo al retirar.</small>
 <p id="hint">Elegí hasta tres productos. Usá pesos enteros. Para no usar uno, borrá su nombre.</p>
 <div id="fields"></div>
 <button>Descargar mi carta</button>

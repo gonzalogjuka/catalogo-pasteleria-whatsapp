@@ -6,8 +6,9 @@ const TQ_HINT='Para crear la tarjeta necesitás el enlace de tu carta publicada.
 const css=document.createElement('style');css.id='tarjeta-css'
 css.textContent=`@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,/*FRAUNCES*/) format("woff2");font-weight:500;font-display:block}
 #tq{border:0;border-top:1px solid #e5cebb;margin:26px 0 0;padding:18px 0 0;min-width:0}#tq legend{font:bold 21px Georgia;letter-spacing:-.02em;padding:0 8px 0 0}
-#tq p{font-size:15px;margin:0 0 12px}form .tqb button{margin:8px 0}#tqhint{display:block;margin:-8px 0 14px}#tqhint.err{color:#9b2a1f;font-weight:bold}
-#tqprev{display:flex;justify-content:center;margin:4px 0 14px}#tqprev .tarjeta{zoom:.62;box-shadow:0 2px 10px #0002}
+#tq>p{font-size:15px;margin:0 0 12px}form .tqb button{margin:8px 0}#tqhint{display:block;margin:-8px 0 14px}#tqhint.err{color:#9b2a1f;font-weight:bold}
+#tqprev{position:relative;width:min(100%,300px);aspect-ratio:105/148;margin:4px auto 14px;overflow:hidden;box-shadow:0 2px 10px #0002}#tqprev:empty{display:none}
+#tqprev .tarjeta{position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(var(--esc,.75))}
 form .tqb button.sec{background:#fff;color:var(--brand-dark);box-shadow:inset 0 0 0 2px var(--add-border)}form .tqb button.sec:hover{background:var(--tint-hover)}form .tqb button:disabled{box-shadow:none;background:#d9c6b8;color:#5d3a33}
 .tarjeta{width:105mm;height:148mm;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:11mm 9mm 10mm;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#2a1a1a;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .tarjeta *{margin:0;max-width:none}.tarjeta:before,.tarjeta:after{content:"";position:absolute;left:0;right:0;height:4mm;background:var(--marca)}.tarjeta:before{top:0}.tarjeta:after{bottom:0}
@@ -36,6 +37,8 @@ let u;try{u=new URL(v)}catch(e){return{err:'Revisá el enlace: copialo completo 
 if(u.protocol!='https:')return{err:'Usá el enlace que empieza con https://'}
 if(!/\.[a-z]{2,}$/i.test(u.hostname)||u.username||u.password)return{err:'Revisá el enlace: copialo completo desde el navegador.'}
 if(/^(www\.)?hornopedidos\.pages\.dev$/i.test(u.hostname)||/\/catalogo-pasteleria-whatsapp(\/|$)/i.test(u.pathname))return{err:'Ese es el enlace de HornoPedidos. Pegá el de tu carta publicada.'}
+// El QR tiene que abrir la carta, no el chat ni un perfil (Operaciones, r184).
+if(/(^|\.)(wa\.me|whatsapp\.com|instagram\.com|facebook\.com|fb\.com|fb\.me|tiktok\.com|x\.com|twitter\.com|threads\.net|linktr\.ee)$/i.test(u.hostname))return{err:'Ese enlace abre WhatsApp o una red social, no tu carta. Pegá el enlace de tu carta publicada.'}
 u.hash='';u.searchParams.delete('src')
 const qr=new URL(u.href);qr.searchParams.set('src','qr')
 return{url:u.href,qr:qr.href,corto:(u.host+u.pathname).replace(/\/$/,'')+u.search,largo:qr.href.length>100}}
@@ -66,8 +69,11 @@ tqInfo=cartaUrl()
 tqHint.classList.toggle('err',!!tqInfo.err)
 tqHint.textContent=tqInfo.err||(tqInfo.url?(tqInfo.largo?'Tu enlace es largo: conviene acortarlo para que el QR se lea mejor. ':'')+'Al escanearlo se abre tu carta, y el pedido llega con «(pedido desde la tarjeta QR)».':TQ_HINT)
 tqBtns.forEach(b=>b.disabled=!tqInfo.url)
-if(tqInfo.url){tqM=qrMatriz(tqInfo.qr);tqSvg=qrSvg(tqM);by('tqprev').replaceChildren(tarjeta(tqInfo,tqSvg))}
+if(tqInfo.url){tqM=qrMatriz(tqInfo.qr);tqSvg=qrSvg(tqM);by('tqprev').replaceChildren(tarjeta(tqInfo,tqSvg));escala()}
 else{tqM=null;tqSvg='';by('tqprev').replaceChildren()}}
+// Vista previa = la misma tarjeta de 105 × 148 mm que se imprime, reducida al ancho disponible (Diseño, r183).
+function escala(){const p=by('tqprev'),t=p.firstElementChild;if(t&&t.offsetWidth)p.style.setProperty('--esc',p.clientWidth/t.offsetWidth)}
+if(window.ResizeObserver)new ResizeObserver(escala).observe(by('tqprev'))
 tq.addEventListener('input',e=>{e.stopPropagation();tqUpdate()})
 form.elements.color.addEventListener("input",tqUpdate)   // el color corta la propagación en builder.js
 form.addEventListener('input',e=>{if(!tq.contains(e.target))tqUpdate()})
